@@ -1,0 +1,27 @@
+{
+  "skipDefault": true,
+  "tools": ["git", "go"],
+  "commands": [
+    {
+      "name": "go toolchain",
+      "command": "go",
+      "args": ["version"],
+      "expectExitCode": 0,
+      "timeoutSeconds": 5
+    },
+    {
+      "name": "git version",
+      "command": "git",
+      "args": ["--version"],
+      "expectExitCode": 0,
+      "timeoutSeconds": 5
+    }
+  ],
+  "envVars": ["PATH"],
+  "diskChecks": [
+    {
+      "path": ".",
+      "minGB": 1
+    }
+  ]
+}

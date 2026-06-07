@@ -145,6 +145,10 @@ Use JSON output for archiving and parsers. Add `--fail-on-warn` when warnings sh
 go run ./cmd/envdoctor --config ./examples/envdoctor.json --json --fail-on-warn
 ```
 
+The repository CI uses `examples/envdoctor.ci.json`, a smaller fixture that only checks tools and environment variables guaranteed by the GitHub Actions runner. Keep `examples/envdoctor.json` as a realistic project template that may intentionally fail on machines missing Docker, `GOPATH`, or common local service ports.
+
+仓库 CI 使用 `examples/envdoctor.ci.json`，这是一个更小的测试配置，只检查 GitHub Actions runner 保证存在的工具和环境变量。`examples/envdoctor.json` 保留为更真实的项目模板；当机器缺少 Docker、`GOPATH` 或常见本地服务端口不可用时，它可能按设计失败。
+
 GitHub Actions example / GitHub Actions 示例：
 
 ```yaml
@@ -163,7 +167,7 @@ jobs:
         with:
           go-version: "1.22"
       - run: go test ./...
-      - run: go run ./cmd/envdoctor --config ./examples/envdoctor.json --json
+      - run: go run ./cmd/envdoctor --config ./examples/envdoctor.ci.json --json
 ```
 
 ## Development Structure / 开发结构

@@ -23,4 +23,4 @@ jobs:
           cache: true
       - run: go test ./...
       - run: go run ./cmd/envdoctor --version
-      - run: go run ./cmd/envdoctor --config ./examples/envdoctor.json --json
+      - run: go run ./cmd/envdoctor --config ./examples/envdoctor.ci.json --json
