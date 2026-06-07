@@ -1,0 +1,28 @@
+{
+  "skipDefault": true,
+  "tools": ["git", "go", "node", "docker"],
+  "commands": [
+    {
+      "name": "go toolchain",
+      "command": "go",
+      "args": ["version"],
+      "expectExitCode": 0,
+      "timeoutSeconds": 5
+    },
+    {
+      "name": "git version",
+      "command": "git",
+      "args": ["--version"],
+      "expectExitCode": 0,
+      "timeoutSeconds": 5
+    }
+  ],
+  "ports": [3000, 5432, 6379, 8080],
+  "envVars": ["PATH", "GOPATH"],
+  "diskChecks": [
+    {
+      "path": ".",
+      "minGB": 5
+    }
+  ]
+}

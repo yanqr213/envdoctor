@@ -1,0 +1,24 @@
+# Go build outputs
+/envdoctor
+/envdoctor.exe
+*.test
+*.out
+*.cover
+coverage.txt
+coverage.out
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+dist/
+bin/
